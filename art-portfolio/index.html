@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEee 的画集</title>
+  <meta name="description" content="用画笔记录想象与光影">
+  <meta name="theme-color" content="#070b12">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="eyebrow"><span class="dot"></span> ART PORTFOLIO <span class="eyebrow-sep">/</span> 2026</div>
+      <h1 class="hero-title">KEee 的画集</h1>
+      <p class="tagline">用画笔记录想象与光影</p>
+      <p class="author">KEee</p>
+
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 / GALLERY</span>
+          <h2>作品画廊</h2>
+        </div>
+        <p class="section-hint">点击任意作品查看大图 · 支持 ← → 切换</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="作品分类筛选"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>这个分类下暂时没有作品。</p>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">02 / ABOUT</span>
+          <h2>关于我</h2>
+        </div>
+      </div>
+      <div class="panel about-panel">
+        <div class="about-mark" aria-hidden="true">K.</div>
+        <div class="about-text">
+          <p>一个存放画作的地方。这里收录随手画下的场景、光影与想象，会慢慢更新。</p>
+          <p class="about-sub">每幅作品都保留原始比例呈现，点开可以看得更清楚。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journal">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">03 / JOURNAL</span>
+          <h2>创作日志</h2>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">04 / CONTACT</span>
+          <h2>联系我</h2>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/KEee5215" class="contact-link" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon">GH</span>
+          <span>GitHub</span>
+          <span class="arrow">↗</span>
+        </a>
+        <a href="mailto:1470867731@qq.com" class="contact-link">
+          <span class="contact-icon">@</span>
+          <span>Email</span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> KEee</p>
+      <a href="#top" class="back-top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大图查看" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImage" alt="">
+      <figcaption class="lb-caption">
+        <span class="lb-title" id="lbTitle"></span>
+        <span class="lb-meta" id="lbMeta"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <script src="artworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
