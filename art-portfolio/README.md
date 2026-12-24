@@ -35,14 +35,7 @@
 }
 ```
 
-- `category` 可省略：不填时 `app.js` 会按**文件名前缀**（第一个 `-` 之前的部分）自动归类，规则在 `app.js` 的 `CATEGORY_RULES` 中：
-  - 风景：`sea / ocean / beach / sky / sunset / mountain / river / nature / landscape / cloud` 等
-  - 人物：`portrait / face / person / people / character / girl / boy` 等
-  - 场景：`market / subway / street / city / building / room / entry / shop / station` 等
-  - 速写：`sketch / line / doodle / study / draft`
-  - 概念：`abstract / dream / concept / imagine / fantasy`
-  - 未命中任何关键词时归入「未分类」；显式填写 `category` 的优先级高于自动规则
-- 顶部筛选按钮会根据实际出现的分类自动生成并统计数量
+- `category` 会生成顶部的分类筛选按钮，不填则为「未分类」
 - `note` 会显示在「创作日志」中
 - `width` / `height` 可选，用于避免图片加载时页面抖动；留空也会在加载后按真实比例自适应
 

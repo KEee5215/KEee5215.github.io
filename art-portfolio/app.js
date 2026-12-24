@@ -7,46 +7,6 @@
   var DEFAULT_CATEGORY = "未分类";
   var raw = window.ARTWORKS || [];
 
-  // 按文件名前缀（第一个 "-" 之前的部分，忽略大小写）自动归类
-  // 命中多个关键词时按数组顺序取第一个；artworks.js 里显式填写 category 优先级最高
-  var CATEGORY_RULES = [
-    {
-      category: "风景",
-      keywords: ["sea", "ocean", "beach", "sky", "sunset", "sunrise", "mountain",
-        "hill", "river", "lake", "forest", "nature", "landscape", "cloud", "wave"]
-    },
-    {
-      category: "人物",
-      keywords: ["portrait", "face", "person", "people", "character", "girl",
-        "boy", "man", "woman", "self"]
-    },
-    {
-      category: "场景",
-      keywords: ["market", "subway", "street", "city", "urban", "building",
-        "room", "interior", "entry", "shop", "station", "park", "alley"]
-    },
-    {
-      category: "速写",
-      keywords: ["sketch", "line", "doodle", "study", "draft"]
-    },
-    {
-      category: "概念",
-      keywords: ["abstract", "dream", "concept", "imagine", "fantasy"]
-    }
-  ];
-
-  function categoryFromPrefix(fileName) {
-    var prefix = fileName.split("-")[0].replace(/\.[^.]+$/, "").toLowerCase();
-    if (!prefix) return DEFAULT_CATEGORY;
-    for (var i = 0; i < CATEGORY_RULES.length; i++) {
-      var rule = CATEGORY_RULES[i];
-      for (var j = 0; j < rule.keywords.length; j++) {
-        if (prefix.indexOf(rule.keywords[j]) !== -1) return rule.category;
-      }
-    }
-    return DEFAULT_CATEGORY;
-  }
-
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -70,16 +30,15 @@
 
   var works = raw.map(function (item, index) {
     var parsed = parseFilename(item.src, index);
-    var fileName = basename(item.src);
     return {
       src: item.src,
       title: item.title || parsed.title,
       date: item.date || parsed.date,
-      category: item.category || categoryFromPrefix(fileName),
+      category: item.category || DEFAULT_CATEGORY,
       note: item.note || "",
       width: item.width || 0,
       height: item.height || 0,
-      originalName: fileName
+      originalName: basename(item.src)
     };
   });
 
