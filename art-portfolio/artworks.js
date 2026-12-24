@@ -23,12 +23,12 @@ window.ARTWORKS = [
     height: 348
   },
   {
-    src: "images/seaSide-2026-12-25..jpg",
+    src: "images/seaSide-2026-12-25.jpg",
     width: 847,
     height: 345
   },
   {
-    src: "images/subwayEntry-2026-12-25..jpg",
+    src: "images/subwayEntry-2026-12-25.jpg",
     width: 476,
     height: 611
   }
