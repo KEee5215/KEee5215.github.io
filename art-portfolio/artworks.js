@@ -31,5 +31,10 @@ window.ARTWORKS = [
     src: "images/subwayEntry-2026-12-25.jpg",
     width: 476,
     height: 611
+  },
+  {
+    src: "images/sunset-2026-12-25.jpg",
+    width: 865,
+    height: 361
   }
 ];
