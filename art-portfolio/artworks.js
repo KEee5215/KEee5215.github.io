@@ -39,6 +39,9 @@ window.ARTWORKS = [
   },
     {
     src: "images/girl1-2026-12-25.jpg",
+  },
+      {
+    src: "images/头发练习轻微仰视-2026-12-26.jpg",
   }
   
 ];
